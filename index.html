@@ -191,13 +191,34 @@ function pickVoice() {
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(text) {
   if (!("speechSynthesis" in window) || !text) return;
-  speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.rate = 0.85; u.pitch = 1.05;
   if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "en-GB";
-  speechSynthesis.speak(u);
+  const go = () => { speechSynthesis.resume(); speechSynthesis.speak(u); };
+  if (speechSynthesis.speaking || speechSynthesis.pending) {
+    speechSynthesis.cancel();
+    setTimeout(go, 60);   // Safari drops speech that starts straight after cancel()
+  } else go();            // speak immediately so iPhone counts it as part of the tap
 }
-function autoSay(text) { if (S.sound) setTimeout(() => speak(text), 250); }
+function autoSay(text) { if (S.sound) speak(text); }
+
+/* iPhone/iPad only allow sound that starts from a tap. On the first tap,
+   play a silent sound and a silent word to unlock audio for the session. */
+let unlocked = false;
+function unlockAudio() {
+  if (unlocked) return; unlocked = true;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const b = actx.createBufferSource(); b.buffer = actx.createBuffer(1, 1, 22050);
+    b.connect(actx.destination); b.start(0);
+  } catch (e) {}
+  if ("speechSynthesis" in window) {
+    const u = new SpeechSynthesisUtterance(" "); u.volume = 0;
+    speechSynthesis.speak(u);
+  }
+}
+["touchend", "click"].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, once: true }));
 
 /* ---------------- Sound effects & confetti ---------------- */
 let actx = null;
@@ -205,6 +226,7 @@ function tones(freqs, dur = 0.12) {
   if (!S.sound) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state !== "running") actx.resume();
     freqs.forEach((f, i) => {
       const o = actx.createOscillator(), g = actx.createGain();
       o.type = "triangle"; o.frequency.value = f;
