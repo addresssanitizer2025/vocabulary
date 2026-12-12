@@ -115,6 +115,15 @@
   .modal { position: fixed; inset: 0; background: #0006; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; overflow-y: auto; }
   .modal .card { max-width: 560px; width: 100%; }
 
+  .code-dots { display: flex; justify-content: center; gap: 14px; margin: 10px 0; }
+  .code-dots span { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--purple); }
+  .code-dots span.on { background: var(--purple); }
+  .code-dots.nope { animation: shake .35s; }
+  .code-msg { text-align: center; min-height: 28px; color: var(--bad); font-size: 18px; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 84px); gap: 14px; justify-content: center; margin-top: 10px; }
+  .key { height: 84px; border-radius: 22px; background: var(--card); font-size: 34px; box-shadow: 0 5px 0 #00000020; }
+  .key:active { transform: translateY(3px); box-shadow: 0 2px 0 #00000020; }
+
   .confetti { position: fixed; top: -40px; font-size: 30px; pointer-events: none; z-index: 20; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
 </style>
@@ -521,6 +530,8 @@ document.addEventListener("click", e => {
   if (act !== "ans" && act !== "letter" && act !== "sound") pop(); // answers have their own sounds
   if (act === "close") return t.closest(".modal").remove();
   switch (act) {
+    case "key": pressKey(arg); return;
+    case "keydel": pressKey("del"); return;
     case "home": if ("speechSynthesis" in window) speechSynthesis.cancel(); home(); break;
     case "topics": topics(); break;
     case "level": S.level = +arg; save(); topics(); break;
@@ -544,7 +555,45 @@ document.addEventListener("click", e => {
   window.scrollTo({ top: 0 });
 });
 
-home();
+/* ---------------- Passcode screen ----------------
+   A simple lock to keep casual visitors out (not real security:
+   the code is visible in this file). Each device remembers the unlock.
+   Change PASSCODE to lock every device again with a new code. */
+const PASSCODE = "123456";
+const UNLOCK_KEY = "wordExplorer.unlocked";
+let typed = "";
+function isUnlocked() { try { return localStorage.getItem(UNLOCK_KEY) === PASSCODE; } catch (e) { return false; } }
+function lockScreen(msg = "") {
+  app.innerHTML = `
+    <h1 class="title">🔒 Word Explorer</h1>
+    <p class="sub">Type the secret code to start</p>
+    <div class="code-dots">${[...PASSCODE].map((_, k) => `<span class="${k < typed.length ? "on" : ""}"></span>`).join("")}</div>
+    <div class="code-msg">${msg}</div>
+    <div class="keypad">
+      ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key" data-act="key:${n}">${n}</button>`).join("")}
+      <span></span><button class="key" data-act="key:0">0</button><button class="key" data-act="keydel" aria-label="Delete">⌫</button>
+    </div>`;
+}
+function pressKey(k) {
+  if (isUnlocked()) return;
+  if (k === "del") typed = typed.slice(0, -1);
+  else if (typed.length < PASSCODE.length) typed += k;
+  if (typed.length < PASSCODE.length) return lockScreen();
+  if (typed === PASSCODE) {
+    try { localStorage.setItem(UNLOCK_KEY, PASSCODE); } catch (e) {}
+    typed = ""; yay(); confetti(20); home();
+  } else {
+    typed = ""; oops(); lockScreen("Oops, that's not it. Try again!");
+    app.querySelector(".code-dots").classList.add("nope");
+  }
+}
+document.addEventListener("keydown", e => {
+  if (isUnlocked()) return;
+  if (/^[0-9]$/.test(e.key)) pressKey(e.key);
+  else if (e.key === "Backspace") pressKey("del");
+});
+
+if (isUnlocked()) home(); else lockScreen();
 </script>
 </body>
 </html>
