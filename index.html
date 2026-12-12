@@ -204,6 +204,8 @@ function autoSay(text) { if (S.sound) speak(text); }
 
 /* iPhone/iPad only allow sound that starts from a tap. On the first tap,
    play a silent sound and a silent word to unlock audio for the session. */
+// iOS 17+: treat game sounds as "playback" so the silent switch doesn't mute them.
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
 let unlocked = false;
 function unlockAudio() {
   if (unlocked) return; unlocked = true;
@@ -222,7 +224,7 @@ function unlockAudio() {
 
 /* ---------------- Sound effects & confetti ---------------- */
 let actx = null;
-function tones(freqs, dur = 0.12) {
+function tones(freqs, dur = 0.12, vol = 0.25) {
   if (!S.sound) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
@@ -231,7 +233,7 @@ function tones(freqs, dur = 0.12) {
       const o = actx.createOscillator(), g = actx.createGain();
       o.type = "triangle"; o.frequency.value = f;
       const t = actx.currentTime + i * dur;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.6);
       o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur * 1.7);
     });
@@ -240,6 +242,7 @@ function tones(freqs, dur = 0.12) {
 const yay = () => tones([523, 659, 784]);
 const oops = () => tones([330, 262], 0.16);
 const tick = () => tones([880], 0.06);
+const pop = () => tones([620, 880], 0.04, 0.15);   // soft sound for every button tap
 const fanfare = () => tones([523, 659, 784, 1047, 784, 1047], 0.13);
 function confetti(n = 18) {
   const bits = ["⭐", "✨", "🎉", "🍬", "🍭", "🌟", "🎈"];
@@ -515,6 +518,7 @@ document.addEventListener("click", e => {
   if (!t || t.disabled) return;
   if (t.dataset.say !== undefined) { e.stopPropagation(); speak(t.dataset.say); return; }
   const [act, arg] = t.dataset.act.split(":");
+  if (act !== "ans" && act !== "letter" && act !== "sound") pop(); // answers have their own sounds
   if (act === "close") return t.closest(".modal").remove();
   switch (act) {
     case "home": if ("speechSynthesis" in window) speechSynthesis.cancel(); home(); break;
