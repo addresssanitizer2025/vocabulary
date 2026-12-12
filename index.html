@@ -32,13 +32,22 @@
 
   h1.title { font-size: clamp(36px, 9vw, 56px); text-align: center; margin: 18px 0 4px; color: var(--purple); letter-spacing: 1px; }
   .sub { text-align: center; font-size: 20px; color: var(--muted); margin: 0 0 20px; }
-  .stats { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+  .stats { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 
   .big { display: block; width: 100%; font-size: 26px; padding: 20px; margin: 14px 0; border-radius: 22px; color: #fff; box-shadow: 0 6px 0 #00000026; transition: transform .08s; }
   .big:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #00000026; }
   .b1 { background: var(--purple); } .b2 { background: var(--orange); } .b3 { background: var(--teal); } .b4 { background: var(--pink); }
 
+  .wotd { display: flex; align-items: center; gap: 12px; width: 100%; background: #fff3c4; border: 3px dashed var(--gold); border-radius: 20px; padding: 12px 16px; text-align: left; }
+  .wotd .em { font-size: 40px; }
+  .wotd small { display: block; color: var(--muted); font-size: 15px; }
+  .wotd b { font-size: 26px; color: var(--purple); }
+
   h2 { font-size: 28px; margin: 8px 0 14px; text-align: center; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab { flex: 1; background: var(--card); border-radius: 16px; padding: 10px 4px; font-size: 17px; box-shadow: 0 3px 0 #00000018; border: 3px solid transparent; }
+  .tab .em { font-size: 26px; display: block; }
+  .tab.on { border-color: var(--purple); background: #f1e9ff; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .tile { background: var(--card); border-radius: 18px; padding: 14px 10px; text-align: center; box-shadow: 0 4px 0 #00000018; }
   .tile .em { font-size: 40px; display: block; }
@@ -50,7 +59,7 @@
   .card { background: var(--card); border-radius: 28px; padding: 24px 20px; box-shadow: 0 8px 0 #00000014; text-align: center; animation: pop .25s ease-out; }
   @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .card .emoji { font-size: 84px; line-height: 1.1; }
-  .card .word { font-size: clamp(40px, 11vw, 60px); color: var(--purple); margin: 6px 0 2px; }
+  .card .word { font-size: clamp(34px, 10vw, 60px); color: var(--purple); margin: 6px 0 2px; overflow-wrap: anywhere; }
   .card .pos { color: var(--muted); font-size: 16px; margin-bottom: 14px; }
   .row { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .say { background: #f1e9ff; border-radius: 999px; width: 46px; height: 46px; font-size: 22px; flex: none; }
@@ -69,8 +78,10 @@
   .prompt .meaning { display: block; font-size: 28px; color: var(--purple); margin-top: 6px; }
   .blank { display: inline-block; min-width: 90px; border-bottom: 4px solid var(--orange); }
   .listen { font-size: 64px; width: 120px; height: 120px; border-radius: 50%; background: var(--orange); color: #fff; box-shadow: 0 6px 0 #00000026; margin: 10px auto; display: block; }
+  .hint { background: #f1e9ff; border-radius: 999px; padding: 8px 16px; font-size: 18px; margin-top: 12px; }
   .opts { display: grid; gap: 12px; margin-top: 18px; }
-  .opt { background: var(--card); border-radius: 18px; padding: 16px; font-size: 26px; box-shadow: 0 5px 0 #00000018; border: 3px solid transparent; display: flex; align-items: center; gap: 10px; text-align: left; }
+  .opts.two { grid-template-columns: 1fr 1fr; }
+  .opt { background: var(--card); border-radius: 18px; padding: 16px; font-size: 25px; box-shadow: 0 5px 0 #00000018; border: 3px solid transparent; display: flex; align-items: center; gap: 10px; text-align: left; overflow-wrap: anywhere; }
   .opt.def { font-size: 21px; }
   .opt .t { flex: 1; text-align: center; }
   .opt.def .t { text-align: left; }
@@ -78,11 +89,20 @@
   .opt.right { border-color: var(--good); background: #e5f8ec; }
   .opt.wrong { border-color: var(--bad); background: #fde8e8; animation: shake .35s; }
   @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+  .slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 18px; }
+  .slot { width: 40px; height: 50px; border-bottom: 4px solid var(--orange); font-size: 32px; display: flex; align-items: flex-end; justify-content: center; color: var(--purple); }
+  .slot.fail { color: var(--bad); }
+  .letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+  .letter { width: 54px; height: 60px; border-radius: 14px; background: var(--card); font-size: 30px; box-shadow: 0 5px 0 #00000020; }
+  .letter.used { visibility: hidden; }
+  .letter.nope { animation: shake .35s; background: #fde8e8; }
+
   .feedback { margin-top: 16px; border-radius: 20px; padding: 14px 16px; font-size: 20px; animation: pop .2s; }
   .feedback.good { background: #e5f8ec; } .feedback.bad { background: #fff1dd; }
   .feedback b.big-msg { display: block; font-size: 26px; margin-bottom: 6px; }
 
-  .jar-tile { background: var(--card); border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: 0 3px 0 #00000018; border: 3px solid transparent; font-size: 17px; }
+  .jar-tile { background: var(--card); border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: 0 3px 0 #00000018; border: 3px solid transparent; font-size: 16px; overflow-wrap: anywhere; }
   .jar-tile .em { font-size: 30px; display: block; }
   .jar-tile.locked { opacity: .45; }
   .jar-tile.master { border-color: var(--gold); background: #fff8dc; }
@@ -92,7 +112,7 @@
   .grownups { text-align: center; margin-top: 30px; color: var(--muted); font-size: 14px; }
   .grownups button { background: none; text-decoration: underline; color: var(--muted); font-size: 14px; }
 
-  .modal { position: fixed; inset: 0; background: #0006; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .modal { position: fixed; inset: 0; background: #0006; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; overflow-y: auto; }
   .modal .card { max-width: 560px; width: 100%; }
 
   .confetti { position: fixed; top: -40px; font-size: 30px; pointer-events: none; z-index: 20; animation: fall linear forwards; }
@@ -102,142 +122,28 @@
 <body>
 <div id="app"></div>
 
+<!-- All the words live in words.js — add new words there. -->
+<script src="words.js"></script>
 <script>
-/* =========================================================
-   WORD BANK — "storybook words" for young readers.
-   Format: "word|emoji|meaning|example sentence"
-   The example sentence must contain the word exactly.
-   Add your own words to any topic, or add a new topic!
-   ========================================================= */
-const TOPICS = [
-  { id: "feelings", name: "Feelings", emoji: "😊", pos: "describing word", words: [
-    "furious|😡|very, very angry|Dad was furious when the dog chewed his new shoes.",
-    "delighted|😄|very happy and pleased|She was delighted to find a shiny coin in her pocket.",
-    "nervous|😬|a bit scared about what will happen|Tom felt nervous before he sang in the school show.",
-    "curious|🧐|wanting to find out about something|The curious kitten peeked inside every box.",
-    "grumpy|😠|in a bad, cross mood|The grumpy troll shouted at everyone who crossed his bridge.",
-    "anxious|😟|worried and uneasy|Mia was anxious when her mum was late to pick her up.",
-    "proud|🦚|feeling good about something you did well|I felt proud when I finished my first chapter book.",
-    "jealous|😒|upset because someone has something you want|Ben was jealous of his sister's shiny new bike.",
-    "ashamed|😳|feeling bad about something wrong you did|He felt ashamed after he broke the vase and hid it.",
-    "astonished|😲|very, very surprised|We were astonished to see a rabbit pop out of the hat.",
-    "gloomy|🌧️|sad, or dark and dull|The rainy day made everyone feel gloomy.",
-    "cheerful|🌞|happy and bright|The cheerful baker hummed while she made the bread.",
-  ]},
-  { id: "size", name: "Big & Small", emoji: "🐘", pos: "describing word", words: [
-    "enormous|🐘|very, very big|The giant ate an enormous plate of spaghetti.",
-    "gigantic|🦕|huge, like a giant|A gigantic wave crashed onto the beach.",
-    "tiny|🐜|very, very small|A tiny ant carried a crumb across the table.",
-    "colossal|🗻|super huge, bigger than you can imagine|The castle had a colossal door made of iron.",
-    "vast|🌌|very wide, stretching far away|The ship sailed across the vast ocean.",
-    "massive|🐋|very big and heavy|A massive whale swam under our boat.",
-    "plump|🍑|nicely round and a bit fat|The plump hen sat on her eggs.",
-    "slender|🦒|thin in a graceful way|The dancer had long, slender arms.",
-    "narrow|🚪|thin, not wide|We squeezed through a narrow gap in the fence.",
-    "immense|⛰️|extremely large|The dragon had immense wings that blocked out the sun.",
-    "towering|🏙️|very, very tall|Towering trees stood all around the path.",
-    "puny|🐁|small and weak|The puny mouse could not lift the heavy cheese.",
-  ]},
-  { id: "describe", name: "Describing Things", emoji: "✨", pos: "describing word", words: [
-    "peculiar|🤪|strange and unusual|There was a peculiar smell coming from the cupboard.",
-    "magnificent|👑|very beautiful and grand|The queen wore a magnificent golden crown.",
-    "filthy|🐷|very, very dirty|After playing in the mud, my boots were filthy.",
-    "gleaming|✨|shining brightly|The knight held up his gleaming sword.",
-    "ancient|🏺|very, very old|They found an ancient map inside the old book.",
-    "dreadful|⛈️|very bad or terrible|What a dreadful storm we had last night!",
-    "splendid|🎉|really wonderful|We had a splendid time at the seaside.",
-    "fragile|🥚|easy to break|Be careful, the glass bird is fragile.",
-    "mysterious|🔮|strange and hard to explain|A mysterious letter arrived with no name on it.",
-    "gorgeous|🌸|very, very pretty|The garden was full of gorgeous flowers.",
-    "ordinary|🥄|normal, nothing special|It looked like an ordinary door, but it led to a secret room.",
-    "dazzling|🌟|so bright it almost hurts your eyes|The fireworks made a dazzling show in the sky.",
-  ]},
-  { id: "move", name: "Ways to Move", emoji: "🏃", pos: "doing word", words: [
-    "scurry|🐭|to run with quick, tiny steps|I saw a mouse scurry under the sofa.",
-    "stumble|🤕|to trip and almost fall|Be careful not to stumble on the stairs.",
-    "dash|💨|to run somewhere very fast|We had to dash to catch the bus.",
-    "creep|🐾|to move slowly and quietly so no one notices|The cat began to creep towards the bird.",
-    "tiptoe|🩰|to walk quietly on the tips of your toes|We had to tiptoe past the sleeping baby.",
-    "wobble|🍮|to shake from side to side|The jelly began to wobble on the plate.",
-    "scramble|🧗|to climb quickly using your hands and feet|The children had to scramble up the rocky hill.",
-    "plunge|🤿|to jump or fall suddenly into something|The ducks plunge into the cold pond.",
-    "glide|🦢|to move smoothly and easily|The swans glide across the lake.",
-    "trudge|🥾|to walk slowly with heavy, tired steps|We had to trudge home through the deep snow.",
-    "tremble|🥶|to shake because you are cold or scared|The puppy began to tremble during the thunderstorm.",
-    "wander|🚶|to walk around with no special place to go|We like to wander through the woods on Sundays.",
-  ]},
-  { id: "talk", name: "Talking & Sounds", emoji: "🗣️", pos: "doing word", words: [
-    "whisper|🤫|to speak very, very quietly|She leaned close to whisper a secret.",
-    "mutter|🗯️|to speak quietly and grumpily|I heard Grandpa mutter about the noisy birds.",
-    "shriek|🙀|to scream in a high, loud voice|The girls began to shriek when they saw the spider.",
-    "bellow|🐂|to shout in a deep, loud voice|The captain had to bellow over the noise of the wind.",
-    "giggle|🤭|to laugh in a silly, quiet way|The jokes made us giggle all night.",
-    "sob|😭|to cry loudly|The lost boy began to sob for his mum.",
-    "gasp|😮|to breathe in suddenly because you are surprised|We saw the crowd gasp when the clown fell.",
-    "grumble|😾|to complain in a low, cross voice|Kids often grumble about going to bed early.",
-    "chuckle|😆|to laugh quietly to yourself|The funny book made Dad chuckle.",
-    "murmur|🌬️|to talk in a soft, low voice|We could hear people murmur behind the door.",
-    "exclaim|❗|to shout out suddenly because you feel excited|The children exclaim with joy when they see the snow.",
-    "stammer|😵‍💫|to get stuck and repeat sounds when you talk|Being nervous made him stammer when he said his name.",
-  ]},
-  { id: "eat", name: "Eating & Tasting", emoji: "🍫", pos: "", words: [
-    "gobble|🦃|to eat something very quickly|Don't gobble your dinner, or you'll get a tummy ache.|v",
-    "nibble|🐹|to eat with tiny bites|The hamster likes to nibble on carrots.|v",
-    "gulp|🥤|to swallow quickly in big mouthfuls|He had to gulp down his milk before the bus came.|v",
-    "slurp|🍜|to drink or eat noisily|My little brother likes to slurp his noodle soup.|v",
-    "munch|🥕|to chew noisily|The horse began to munch the crunchy apple.|v",
-    "devour|🐺|to eat something up hungrily and fast|The hungry wolf wanted to devour the whole pie.|v",
-    "scrumptious|😋|super, super tasty|Grandma bakes scrumptious cherry pies.|a",
-    "gooey|🍪|soft and sticky|The cookies were warm and gooey in the middle.|a",
-    "crunchy|🥨|making a loud sound when you bite it|I love eating crunchy apples.|a",
-    "sour|🍋|tasting sharp, like a lemon|The sour sweets made my face scrunch up.|a",
-    "feast|🍗|a big, special meal with lots of food|The king held a feast for the whole town.|n",
-    "starving|🤤|very, very hungry|After swimming all day, we were starving.|a",
-  ]},
-  { id: "character", name: "What People Are Like", emoji: "🦸", pos: "describing word", words: [
-    "greedy|🤑|wanting much more than you need|The greedy boy grabbed all the sweets for himself.",
-    "spoiled|🎀|used to getting everything you want|The spoiled princess stamped her foot and demanded a pony.",
-    "generous|🎁|happy to share and give to others|It was generous of you to share your crayons.",
-    "brave|🦁|not afraid to do something scary|The brave girl climbed down to rescue the kitten.",
-    "clever|🧠|quick to learn and understand|The clever fox found a way across the river.",
-    "foolish|🤡|silly, not sensible|It was foolish to leave the cake next to the dog.",
-    "selfish|🙅|only caring about yourself|It is selfish to keep all the toys to yourself.",
-    "polite|🙏|having good manners|It is polite to say please and thank you.",
-    "rude|😝|having bad manners|It is rude to talk with your mouth full.",
-    "patient|⏳|able to wait calmly|Be patient, the cookies are still baking.",
-    "stubborn|🐐|not willing to change your mind|The stubborn goat would not move off the path.",
-    "mischievous|😈|liking to play tricks and cause a bit of trouble|The mischievous monkey stole the zookeeper's hat.",
-  ]},
-  { id: "story", name: "Story Words", emoji: "🗺️", pos: "naming word", words: [
-    "adventure|🗺️|an exciting trip or experience|Our trip to the cave was a real adventure.",
-    "mischief|🙈|naughty things that cause a bit of trouble|The twins were always getting into mischief.",
-    "treasure|💎|gold, jewels or other precious things|The pirates buried their treasure on the island.",
-    "invention|⚙️|something new that someone made for the first time|Her newest invention was a machine that tied shoelaces.",
-    "glimpse|👀|a very quick look|I caught a glimpse of a fox in the garden.",
-    "disaster|🌪️|something that goes really, really wrong|The cake fell on the floor. What a disaster!",
-    "journey|🚂|a long trip from one place to another|The journey to Grandma's house took all day.",
-    "quarrel|💢|an angry argument|The brothers had a quarrel about who got the last cookie.",
-    "secret|🤐|something you don't tell other people|Can you keep a secret?",
-    "rascal|🦝|a naughty, cheeky person or animal|That little rascal ate my sandwich!",
-    "marvel|🎡|something amazing and wonderful|The flying machine was a marvel to everyone who saw it.",
-    "nonsense|🙃|silly words or ideas that don't make sense|Talking dogs? That's nonsense!",
-  ]},
-];
-
-const POS_NAME = { a: "describing word", v: "doing word", n: "naming word" };
-const POS_CODE = { "describing word": "a", "doing word": "v", "naming word": "n" };
-const WORDS = [];
-TOPICS.forEach(t => t.words.forEach(line => {
-  const [w, e, m, s, p] = line.split("|");
-  const pos = p || POS_CODE[t.pos];
-  WORDS.push({ w, e, m, s, t: t.id, p: pos });
+/* ---------------- Build the word list ---------------- */
+const POS_NAME = { a: "describing word", v: "doing word", n: "naming word", d: "how / when word" };
+const TOPICS = [], WORDS = [];
+LEVELS.forEach(lv => lv.topics.forEach(t => {
+  t.level = lv.level; TOPICS.push(t);
+  t.words.forEach(line => {
+    const [w, e, m, s, p] = line.split("|");
+    WORDS.push({ w, e, m, s, t: t.id, p: p || t.pos, lv: lv.level });
+  });
 }));
 const BY_WORD = Object.fromEntries(WORDS.map(x => [x.w, x]));
+const LEVEL = Object.fromEntries(LEVELS.map(l => [l.level, l]));
 
 /* ---------------- Settings ---------------- */
 const NEW_WORDS_PER_LESSON = 4;
-const MASTERED_AT = 3;          // correct answers in a row (roughly) to master a word
+const MASTERED_AT = 3;                       // correct answers to master a word
 const PRACTICE_LENGTH = 10;
+const OPTIONS_BY_LEVEL = { 1: 3, 2: 4, 3: 4 }; // answer choices per question
+const SPELL_MAX_LEN = { 1: 6, 2: 8, 3: 10 };   // longest word used in the letter game
 const PRAISE = ["Great job!", "Brilliant!", "You got it!", "Super!", "Fantastic!", "Well done!", "Amazing!", "Wonderful!"];
 const ENCOURAGE = ["Nice try!", "Almost!", "Good try!", "Keep going!"];
 
@@ -245,19 +151,20 @@ const ENCOURAGE = ["Nice try!", "Almost!", "Good try!", "Keep going!"];
 const KEY = "wordExplorer.v1";
 let S = load();
 function load() {
-  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.boxes) return d; } catch (e) {}
-  return { stars: 0, boxes: {}, streak: 0, lastDay: null, sound: true };
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const base = { stars: 0, boxes: {}, streak: 0, lastDay: null, sound: true, level: 1 };
+  return d && d.boxes ? Object.assign(base, d) : base;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const isSeen = w => S.boxes[w] !== undefined;
 const isMastered = w => (S.boxes[w] || 0) >= MASTERED_AT;
 const seenWords = () => WORDS.filter(x => isSeen(x.w));
-function today() { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+const dayKey = d => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 function bumpStreak() {
-  const t = today(); if (S.lastDay === t) return;
+  const t = dayKey(new Date()); if (S.lastDay === t) return;
   const y = new Date(); y.setDate(y.getDate() - 1);
-  const yd = y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate();
-  S.streak = S.lastDay === yd ? S.streak + 1 : 1;
+  S.streak = S.lastDay === dayKey(y) ? S.streak + 1 : 1;
   S.lastDay = t; save();
 }
 
@@ -276,7 +183,7 @@ let voice = null;
 function pickVoice() {
   if (!("speechSynthesis" in window)) return;
   const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-  const pref = (navigator.language || "en-GB");
+  const pref = navigator.language || "en-GB";
   const nice = v => /natural|google|samantha|serena|libby|sonia|daniel|kate|karen|moira/i.test(v.name);
   voice = vs.find(v => v.lang === pref && nice(v)) || vs.find(v => v.lang === pref) ||
           vs.find(v => /en-GB/i.test(v.lang) && nice(v)) || vs.find(v => /en-GB/i.test(v.lang)) || vs[0] || null;
@@ -310,6 +217,7 @@ function tones(freqs, dur = 0.12) {
 }
 const yay = () => tones([523, 659, 784]);
 const oops = () => tones([330, 262], 0.16);
+const tick = () => tones([880], 0.06);
 const fanfare = () => tones([523, 659, 784, 1047, 784, 1047], 0.13);
 function confetti(n = 18) {
   const bits = ["⭐", "✨", "🎉", "🍬", "🍭", "🌟", "🎈"];
@@ -332,25 +240,42 @@ function topbar(back = true) {
     <button class="iconbtn" data-act="sound" aria-label="Sound on or off">${S.sound ? "🔊" : "🔇"}</button>
   </div>`;
 }
+function levelTabs(act) {
+  return `<div class="tabs">${LEVELS.map(l => {
+    const ws = WORDS.filter(x => x.lv === l.level), n = ws.filter(x => isSeen(x.w)).length;
+    return `<button class="tab ${S.level === l.level ? "on" : ""}" data-act="${act}:${l.level}">
+      <span class="em">${l.emoji}</span>${esc(l.name)}<div class="tiny">${n}/${ws.length}</div></button>`;
+  }).join("")}</div>`;
+}
+function wordOfTheDay() {
+  const d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const ws = WORDS.filter(x => x.lv === S.level);
+  return ws[(n * 7) % ws.length];
+}
 
 function home() {
   const seen = seenWords().length, mastered = WORDS.filter(x => isMastered(x.w)).length;
+  const wotd = wordOfTheDay(), lv = LEVEL[S.level];
   app.innerHTML = `${topbar(false)}
     <h1 class="title">📚 Word Explorer</h1>
     <p class="sub">Collect words from your favourite stories!</p>
     <div class="stats">
       <span class="pill">🔥 ${S.streak} day${S.streak === 1 ? "" : "s"}</span>
-      <span class="pill">🫙 ${seen} words</span>
+      <span class="pill">🫙 ${seen}/${WORDS.length} words</span>
       <span class="pill">🏆 ${mastered} mastered</span>
     </div>
+    <button class="wotd" data-act="wotd:${wotd.w}">
+      <span class="em">${wotd.e}</span>
+      <span><small>🌟 Word of the day</small><b>${esc(wotd.w)}</b></span>
+    </button>
     <button class="big b1" data-act="topics">📖 Learn new words</button>
-    <button class="big b2" data-act="practice" ${seen ? "" : "disabled"}>🎯 Practice quiz</button>
+    <button class="big b2" data-act="practice" ${seen ? "" : "disabled"}>🎯 Practice quiz <small style="font-size:16px">(${lv.emoji} ${esc(lv.name)})</small></button>
     <button class="big b3" data-act="jar">🫙 My word jar</button>`;
 }
 
 function topics() {
-  app.innerHTML = `${topbar()}<h2>Pick a topic!</h2><div class="grid">` +
-    TOPICS.map(t => {
+  app.innerHTML = `${topbar()}<h2>Pick a level and a topic!</h2>${levelTabs("level")}<div class="grid">` +
+    TOPICS.filter(t => t.level === S.level).map(t => {
       const ws = WORDS.filter(x => x.t === t.id);
       const seen = ws.filter(x => isSeen(x.w)).length, m = ws.filter(x => isMastered(x.w)).length;
       return `<button class="tile" data-act="lesson:${t.id}">
@@ -362,29 +287,29 @@ function topics() {
 }
 
 /* ---------- Learn (word cards) ---------- */
-let L = null;
+let LS = null;
 function startLesson(topicId) {
   const ws = WORDS.filter(x => x.t === topicId);
   let list = shuffle(ws.filter(x => !isSeen(x.w))).slice(0, NEW_WORDS_PER_LESSON);
-  if (!list.length) list = ws.slice().sort((a, b) => (S.boxes[a.w] - S.boxes[b.w]) || Math.random() - 0.5).slice(0, NEW_WORDS_PER_LESSON);
-  L = { list, i: 0 };
+  if (!list.length) list = shuffle(ws).sort((a, b) => S.boxes[a.w] - S.boxes[b.w]).slice(0, NEW_WORDS_PER_LESSON);
+  LS = { list, i: 0 };
   showCard();
 }
 function cardHTML(x) {
   return `<div class="emoji">${x.e}</div>
     <div class="row"><div class="word">${esc(x.w)}</div>${sayBtn(x.w)}</div>
-    <div class="pos">${POS_NAME[x.p]}</div>
+    <div class="pos">${POS_NAME[x.p]} · ${LEVEL[x.lv].emoji} ${esc(LEVEL[x.lv].name)}</div>
     <div class="box">${sayBtn(x.m)}<div><span class="lbl">It means…</span><span class="txt">${esc(x.m)}</span></div></div>
     <div class="box">${sayBtn(x.s)}<div><span class="lbl">In a story…</span><span class="txt">${highlight(x.s, x.w)}</span></div></div>`;
 }
 function showCard() {
-  const x = L.list[L.i];
+  const x = LS.list[LS.i];
   if (!isSeen(x.w)) { S.boxes[x.w] = 0; save(); }
-  const last = L.i === L.list.length - 1;
+  const last = LS.i === LS.list.length - 1;
   app.innerHTML = `${topbar()}<div class="card">${cardHTML(x)}</div>
-    <div class="dots">${L.list.map((_, k) => k === L.i ? "●" : "○").join("")}</div>
+    <div class="dots">${LS.list.map((_, k) => k === LS.i ? "●" : "○").join("")}</div>
     <div class="nav">
-      <button class="big b3" data-act="prev" ${L.i ? "" : "disabled"} style="flex:1">⬅</button>
+      <button class="big b3" data-act="prev" ${LS.i ? "" : "disabled"} style="flex:1">⬅</button>
       <button class="big ${last ? "b2" : "b1"}" data-act="${last ? "lessonquiz" : "next"}" style="flex:3">${last ? "Quiz time! 🎯" : "Next word ➜"}</button>
     </div>`;
   autoSay(`${x.w}. ${x.w} means ${x.m}.`);
@@ -392,32 +317,41 @@ function showCard() {
 
 /* ---------- Quiz ---------- */
 let Q = null;
-const TYPES = ["pickWord", "pickMeaning", "blank", "listen"];
+function typesFor(w) {
+  const x = BY_WORD[w], t = ["pickWord", "pickMeaning", "blank", "listen"];
+  if (/^[a-z]+$/.test(x.w) && x.w.length <= SPELL_MAX_LEN[x.lv]) t.push("spell", "spell");
+  return t;
+}
+const item = (w, avoid) => ({ w, type: pick(typesFor(w).filter(t => t !== avoid)) });
 function startQuiz(items, title) {
   Q = { items, i: 0, right: 0, total: items.length, title, retried: new Set(), mastered: [], stars: 0 };
   showQuestion();
 }
 function lessonQuiz() {
-  const fresh = L.list.map(x => x.w);
+  const fresh = LS.list.map(x => x.w);
   const review = shuffle(seenWords().filter(x => !fresh.includes(x.w)))
     .sort((a, b) => S.boxes[a.w] - S.boxes[b.w]).slice(0, 2).map(x => x.w);
-  const items = shuffle([...fresh, ...review]).map(w => ({ w, type: pick(TYPES) }));
-  startQuiz(items, "Lesson quiz");
+  startQuiz(shuffle([...fresh, ...review]).map(w => item(w)), "Lesson quiz");
 }
 function practice() {
-  const pool = seenWords().map(x => ({ w: x.w, k: S.boxes[x.w] + Math.random() * 2 })).sort((a, b) => a.k - b.k);
-  let items = pool.slice(0, PRACTICE_LENGTH).map(x => ({ w: x.w, type: pick(TYPES) }));
-  if (items.length < 5) items = items.concat(items.map(it => ({ w: it.w, type: pick(TYPES.filter(t => t !== it.type)) })));
+  let seen = seenWords().filter(x => x.lv === S.level);
+  if (!seen.length) seen = seenWords();
+  const pool = seen.map(x => ({ w: x.w, k: S.boxes[x.w] + Math.random() * 2 })).sort((a, b) => a.k - b.k);
+  let items = pool.slice(0, PRACTICE_LENGTH).map(x => item(x.w));
+  if (items.length < 5) items = items.concat(items.map(it => item(it.w, it.type)));
   startQuiz(shuffle(items), "Practice");
 }
-function distractors(x, n = 2) {
-  // Same kind of word, but from a different topic so there's only one right answer.
-  let c = WORDS.filter(y => y.p === x.p && y.t !== x.t);
+function distractors(x, n) {
+  // Same kind of word, from a different topic (so only one answer fits), ideally the same level.
+  const sameKind = WORDS.filter(y => y.p === x.p && y.t !== x.t);
+  let c = sameKind.filter(y => y.lv === x.lv);
+  if (c.length < n) c = sameKind;
   if (c.length < n) c = WORDS.filter(y => y.t !== x.t);
   return shuffle(c).slice(0, n);
 }
 function buildQuestion(it) {
-  const x = BY_WORD[it.w], opts = shuffle([x, ...distractors(x)]);
+  const x = BY_WORD[it.w];
+  const opts = shuffle([x, ...distractors(x, OPTIONS_BY_LEVEL[x.lv] - 1)]);
   switch (it.type) {
     case "pickWord": return { x, opts, def: false,
       html: `Which word means…<span class="meaning">“${esc(x.m)}”</span>`, say: `Which word means: ${x.m}?` };
@@ -427,42 +361,79 @@ function buildQuestion(it) {
       html: `Which word fits?<br><br>${blanked(x.s, x.w)}`, say: `Which word fits? ${x.s.replace(wordRe(x.w), "hmmm")}` };
     case "listen": return { x, opts, def: false,
       html: `Listen! Which word did you hear?<button class="listen" data-say="${esc(x.w)}">🔊</button>`, say: x.w };
+    case "spell": {
+      let letters = x.w.split("");
+      for (let k = 0; k < 10 && letters.join("") === x.w; k++) letters = shuffle(letters);
+      return { x, spell: { letters, used: [], pos: 0, mistakes: 0 },
+        html: `${x.e} Spell the word that means…<span class="meaning">“${esc(x.m)}”</span>
+               <button class="hint" data-say="${esc(x.w)}">🔊 Hear the word</button>`,
+        say: `Spell the word that means: ${x.m}.` };
+    }
   }
 }
 function showQuestion() {
   const it = Q.items[Q.i], q = buildQuestion(it);
-  Q.cur = { it, q };
+  Q.cur = { it, q, done: false };
+  const answers = q.spell
+    ? `<div class="slots">${q.x.w.split("").map(() => `<span class="slot"></span>`).join("")}</div>
+       <div class="letters">${q.spell.letters.map((c, k) => `<button class="letter" data-act="letter:${k}">${esc(c)}</button>`).join("")}</div>`
+    : `<div class="opts ${!q.def && q.opts.length === 4 ? "two" : ""}">${q.opts.map((o, k) => `
+        <button class="opt ${q.def ? "def" : ""}" data-act="ans:${k}">
+          <span class="t">${esc(q.def ? o.m : o.w)}</span>${q.def ? sayBtn(o.m) : ""}
+        </button>`).join("")}</div>`;
   app.innerHTML = `${topbar()}
-    <div class="qhead">${Q.title} · ${Math.min(Q.i + 1, Q.items.length)} of ${Q.items.length}</div>
+    <div class="qhead">${Q.title} · ${Q.i + 1} of ${Q.items.length}</div>
     <div class="progress"><i style="width:${(Q.i / Q.items.length) * 100}%"></i></div>
     <div class="card"><div class="prompt">${q.html}</div></div>
-    <div class="opts">${q.opts.map((o, k) => `
-      <button class="opt ${q.def ? "def" : ""}" data-act="ans:${k}">
-        <span class="t">${esc(q.def ? o.m : o.w)}</span>${q.def ? sayBtn(o.m) : ""}
-      </button>`).join("")}</div>
+    ${answers}
     <div id="fb"></div>`;
   autoSay(q.say);
 }
 function answer(k) {
-  const { it, q } = Q.cur, chosen = q.opts[k], ok = chosen.w === q.x.w;
+  const { q } = Q.cur;
+  if (Q.cur.done) return;
   const buttons = app.querySelectorAll(".opt");
   buttons.forEach((b, j) => { b.disabled = true; if (q.opts[j].w === q.x.w) b.classList.add("right"); });
+  const ok = q.opts[k].w === q.x.w;
+  if (!ok) buttons[k].classList.add("wrong");
+  resolve(ok);
+}
+function letter(k, btn) {
+  const { q } = Q.cur, sp = q.spell;
+  if (Q.cur.done || sp.used[k]) return;
+  if (sp.letters[k] === q.x.w[sp.pos]) {
+    sp.used[k] = true; btn.classList.add("used");
+    app.querySelectorAll(".slot")[sp.pos].textContent = sp.letters[k];
+    sp.pos++; tick();
+    if (sp.pos === q.x.w.length) resolve(true);
+  } else {
+    sp.mistakes++;
+    btn.classList.remove("nope"); void btn.offsetWidth; btn.classList.add("nope");
+    if (sp.mistakes >= 3) {
+      app.querySelectorAll(".slot").forEach((s, j) => { if (j >= sp.pos) { s.textContent = q.x.w[j]; s.classList.add("fail"); } });
+      app.querySelectorAll(".letter").forEach(b => b.disabled = true);
+      resolve(false);
+    } else tones([300], 0.08);
+  }
+}
+function resolve(ok) {
+  const { q } = Q.cur;
+  Q.cur.done = true;
   const w = q.x.w, before = S.boxes[w] || 0;
   if (ok) {
-    const firstTry = !Q.retried.has(w);
     S.boxes[w] = before + 1;
-    if (firstTry) { Q.right++; S.stars++; Q.stars++; }
+    if (!Q.retried.has(w)) { Q.right++; S.stars++; Q.stars++; }
     if (before < MASTERED_AT && S.boxes[w] >= MASTERED_AT) Q.mastered.push(w);
     yay(); confetti(10);
   } else {
-    buttons[k].classList.add("wrong");
     S.boxes[w] = Math.max(0, before - 2);
-    if (!Q.retried.has(w)) { Q.retried.add(w); Q.items.push({ w, type: pick(TYPES) }); } // try it again later
+    if (!Q.retried.has(w)) { Q.retried.add(w); Q.items.push(item(w, Q.cur.it.type)); } // try it again later
     oops();
   }
   save();
   const msg = ok ? pick(PRAISE) : pick(ENCOURAGE);
-  document.getElementById("fb").innerHTML = `
+  const fb = document.getElementById("fb");
+  fb.innerHTML = `
     <div class="feedback ${ok ? "good" : "bad"}">
       <b class="big-msg">${ok ? "🎉" : "💡"} ${msg}</b>
       <div class="row" style="justify-content:flex-start">${sayBtn(`${w} means ${q.x.m}`)}
@@ -470,6 +441,7 @@ function answer(k) {
       ${ok ? "" : `<div class="tiny" style="font-size:16px;margin-top:6px">We'll try this one again soon!</div>`}
     </div>
     <button class="big b1" data-act="qnext">Next ➜</button>`;
+  fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
   autoSay(`${msg} ${w} means ${q.x.m}.`);
 }
 function nextQuestion() {
@@ -478,28 +450,28 @@ function nextQuestion() {
   bumpStreak();
   S.stars += 3; Q.stars += 3; save();
   fanfare(); confetti(40);
-  const firstTries = Q.total;
-  const stars = Q.right === firstTries ? "⭐⭐⭐" : Q.right >= firstTries * 0.6 ? "⭐⭐" : "⭐";
+  const n = Q.total;
+  const stars = Q.right === n ? "⭐⭐⭐" : Q.right >= n * 0.6 ? "⭐⭐" : "⭐";
   app.innerHTML = `${topbar()}
     <div class="card">
       <div class="emoji">🏆</div>
       <h2>All done!</h2>
       <div style="font-size:48px">${stars}</div>
-      <p style="font-size:22px">You got <b>${Q.right}</b> of <b>${firstTries}</b> right first time<br>and earned <b>${Q.stars}</b> stars!</p>
+      <p style="font-size:22px">You got <b>${Q.right}</b> of <b>${n}</b> right first time<br>and earned <b>${Q.stars}</b> stars!</p>
       ${Q.mastered.length ? `<p style="font-size:20px">🌟 New mastered words:<br><b>${Q.mastered.map(esc).join(", ")}</b></p>` : ""}
       <p class="tiny">🔥 ${S.streak} day streak</p>
     </div>
     <button class="big b2" data-act="practice">🎯 Play again</button>
     <button class="big b1" data-act="topics">📖 Learn more words</button>`;
-  autoSay(`All done! You got ${Q.right} out of ${firstTries} right!`);
+  autoSay(`All done! You got ${Q.right} out of ${n} right!`);
 }
 
 /* ---------- Word jar ---------- */
 function jar() {
-  const seen = seenWords().length;
-  app.innerHTML = `${topbar()}<h2>🫙 My Word Jar</h2>
-    <div class="legend">${seen} of ${WORDS.length} words found · gold = mastered ⭐</div>` +
-    TOPICS.map(t => `<div class="section-title">${t.emoji} ${esc(t.name)}</div><div class="jar-grid">` +
+  const lvWords = WORDS.filter(x => x.lv === S.level);
+  app.innerHTML = `${topbar()}<h2>🫙 My Word Jar</h2>${levelTabs("jarlevel")}
+    <div class="legend">${lvWords.filter(x => isSeen(x.w)).length} of ${lvWords.length} words found · gold = mastered ⭐</div>` +
+    TOPICS.filter(t => t.level === S.level).map(t => `<div class="section-title">${t.emoji} ${esc(t.name)}</div><div class="jar-grid">` +
       WORDS.filter(x => x.t === t.id).map(x => isSeen(x.w)
         ? `<button class="jar-tile ${isMastered(x.w) ? "master" : ""}" data-act="show:${x.w}"><span class="em">${x.e}</span>${esc(x.w)}${isMastered(x.w) ? " ⭐" : ""}</button>`
         : `<div class="jar-tile locked"><span class="em">❓</span>???</div>`).join("") + `</div>`
@@ -512,7 +484,7 @@ function showWord(w) {
   div.innerHTML = `<div class="card">${cardHTML(x)}<button class="big b1" data-act="close">Close</button></div>`;
   div.addEventListener("click", e => { if (e.target === div) div.remove(); });
   document.body.appendChild(div);
-  autoSay(`${x.w}. ${x.m}.`);
+  autoSay(`${x.w}. ${x.w} means ${x.m}.`);
 }
 
 /* ---------------- Clicks ---------------- */
@@ -525,22 +497,25 @@ document.addEventListener("click", e => {
   switch (act) {
     case "home": if ("speechSynthesis" in window) speechSynthesis.cancel(); home(); break;
     case "topics": topics(); break;
+    case "level": S.level = +arg; save(); topics(); break;
+    case "jarlevel": S.level = +arg; save(); jar(); break;
     case "lesson": startLesson(arg); break;
-    case "next": L.i++; showCard(); break;
-    case "prev": L.i--; showCard(); break;
+    case "next": LS.i++; showCard(); break;
+    case "prev": LS.i--; showCard(); break;
     case "lessonquiz": lessonQuiz(); break;
     case "practice": practice(); break;
-    case "ans": answer(+arg); break;
+    case "ans": answer(+arg); return;
+    case "letter": letter(+arg, t); return;
     case "qnext": nextQuestion(); break;
     case "jar": jar(); break;
-    case "show": showWord(arg); break;
-    case "sound": S.sound = !S.sound; save(); if (!S.sound && "speechSynthesis" in window) speechSynthesis.cancel(); t.textContent = S.sound ? "🔊" : "🔇"; break;
+    case "show": showWord(arg); return;
+    case "wotd": if (!isSeen(arg)) { S.boxes[arg] = 0; save(); } showWord(arg); return;
+    case "sound": S.sound = !S.sound; save(); if (!S.sound && "speechSynthesis" in window) speechSynthesis.cancel(); t.textContent = S.sound ? "🔊" : "🔇"; return;
     case "reset":
-      if (confirm("Reset all stars and words? This cannot be undone.")) { S = { stars: 0, boxes: {}, streak: 0, lastDay: null, sound: S.sound }; save(); home(); }
-      break;
+      if (confirm("Reset all stars and words? This cannot be undone.")) { S = { stars: 0, boxes: {}, streak: 0, lastDay: null, sound: S.sound, level: 1 }; save(); home(); }
+      return;
   }
-  if (!["ans", "sound", "show", "reset"].includes(act)) window.scrollTo({ top: 0 });
-  else if (act === "ans") document.getElementById("fb")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  window.scrollTo({ top: 0 });
 });
 
 home();
