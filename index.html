@@ -337,7 +337,7 @@ function showCard() {
       <button class="big b3" data-act="prev" ${LS.i ? "" : "disabled"} style="flex:1">⬅</button>
       <button class="big ${last ? "b2" : "b1"}" data-act="${last ? "lessonquiz" : "next"}" style="flex:3">${last ? "Quiz time! 🎯" : "Next word ➜"}</button>
     </div>`;
-  autoSay(`${x.w}. ${x.w} means ${x.m}.`);
+  autoSay(`${x.w}, ${x.m}.`);
 }
 
 /* ---------- Quiz ---------- */
@@ -509,7 +509,7 @@ function showWord(w) {
   div.innerHTML = `<div class="card">${cardHTML(x)}<button class="big b1" data-act="close">Close</button></div>`;
   div.addEventListener("click", e => { if (e.target === div) div.remove(); });
   document.body.appendChild(div);
-  autoSay(`${x.w}. ${x.w} means ${x.m}.`);
+  autoSay(`${x.w}, ${x.m}.`);
 }
 
 /* ---------------- Clicks ---------------- */
